@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Birthday Surprise</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<main>
+
+    <!-- Password screen -->
+
+    <section id="passwordScreen">
+
+        <h1>お母さんへ</h1>
+
+        <p>特別なプレゼントを用意したよ。</p>
+        <p>秘密のパスワードを入力してね。</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="パスワード"
+        >
+
+        <button id="unlockButton">開く</button>
+
+        <p id="message"></p>
+
+    </section>
+
+
+    <!-- Envelope screen -->
+    <section id="envelopeScreen" class="hidden">
+
+        <h1>大切なお母さんへ</h1>
+
+        <p>あなたを大好きな家族からの贈り物です ❤️</p>
+
+        <div id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-heart">♥</div>
+        </div>
+
+        <p>好きな封筒を選んでね ❤️</p>
+
+        <div id="lettersContainer" class="hidden">
+
+            <div class="small-envelope" data-letter="me">
+                <div class="stamp">🌸</div>
+                <p>From You</p>
+            </div>
+
+            <div class="small-envelope" data-letter="grandma">
+                <div class="stamp">🌿</div>
+                <p>From Grandma</p>
+            </div>
+
+            <div class="small-envelope" data-letter="uncle">
+                <div class="stamp">🍃</div>
+                <p>From Uncle</p>
+            </div>
+
+            <div class="small-envelope" data-letter="son">
+                <div class="stamp">🌵</div>
+                <p>From Little One</p>
+            </div>
+
+            <div class="small-envelope" data-letter="dad">
+                <div class="stamp">🌱</div>
+                <p>From Dad</p>
+            </div>
+
+            <div class="small-envelope" data-letter="aunt">
+                <div class="stamp">🌷</div>
+                <p>From Aunt</p>
+            </div>
+
+        </div>
+
+
+        <div id="letterDisplay" class="hidden">
+
+            <button id="backButton">← 封筒に戻る</button>
+
+            <div id="letterPaper">
+                <div id="letterDecoration"></div>
+                <h2 id="letterTitle"></h2>
+                <div id="letterContent"></div>
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
