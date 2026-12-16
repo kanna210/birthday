@@ -650,3 +650,10 @@ button:hover {
     }
 }
 }
+
+@media (max-width: 600px) {
+    #lettersContainer {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+}
