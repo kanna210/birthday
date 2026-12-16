@@ -92,6 +92,7 @@ button:hover {
     text-align: center;
 }
 
+
 /* Envelope container */
 #envelope {
     position: relative;
@@ -99,6 +100,7 @@ button:hover {
     height: 170px;
     margin: 60px auto 35px;
     cursor: pointer;
+    perspective: 800px;
 }
 
 /* Envelope base */
@@ -107,6 +109,7 @@ button:hover {
     inset: 0;
     background-color: #d8c8a8;
     border-radius: 5px;
+    z-index: 1;
 }
 
 /* Letter inside */
@@ -115,8 +118,10 @@ button:hover {
     width: 210px;
     height: 140px;
     background-color: #fffdf5;
-    top: 10px;
+    top: 20px;
     left: 25px;
+    z-index: 2;
+    transition: transform 1s ease;
 }
 
 /* Envelope front */
@@ -126,6 +131,7 @@ button:hover {
     background-color: #b8c5a8;
     clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
     border-radius: 5px;
+    z-index: 3;
 }
 
 /* Envelope flap */
@@ -135,6 +141,19 @@ button:hover {
     background-color: #9baa8c;
     clip-path: polygon(0 0, 100% 0, 50% 65%);
     transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+/* Opening animation */
+#envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 5;
+}
+
+#envelope.open .envelope-letter {
+    transform: translateY(-100px);
+    z-index: 4;
 }
 
 /* Heart decoration */
@@ -176,6 +195,7 @@ button:hover {
 /* Opening animation */
 #envelope.open .envelope-flap {
     transform: rotateX(180deg);
+    z-index: 4;
 }
 
 #envelope.open .envelope-heart {
@@ -190,7 +210,7 @@ button:hover {
 /* Six small envelopes */
 #lettersContainer {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-top: 40px;
 }
@@ -485,4 +505,354 @@ button:hover {
 
 #lettersContainer.hidden {
     display: none;
+}
+
+/* My personal letter */
+#letterPaper.me {
+    background-color: #fffaf0;
+    border: 1px solid #d8cbb5;
+    background-image:
+        radial-gradient(#e8ddc9 0.7px, transparent 0.7px);
+    background-size: 12px 12px;
+}
+
+#letterPaper.me #letterTitle {
+    color: #71866a;
+    font-family: Georgia, serif;
+}
+
+#letterPaper.me #letterContent {
+    font-family: "Georgia", serif;
+    line-height: 2;
+    color: #5b5147;
+    white-space: pre-line;
+}
+
+#letterPaper.me #letterDecoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+/* Grandma's letter */
+#letterPaper.grandma {
+    background-color: #f8f3fa;
+    border: 1px solid #d8c8df;
+}
+
+#letterPaper.grandma #letterTitle {
+    color: #92749f;
+}
+
+#letterPaper.grandma #letterContent {
+    color: #62566a;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+#letterPaper.grandma #letterDecoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+
+/* Uncle's letter - soft sage green */
+#letterPaper.uncle {
+    background-color: #f2f5eb;
+    border: 1px solid #c5d2b8;
+}
+
+#letterPaper.uncle #letterTitle {
+    color: #687f5c;
+}
+
+#letterPaper.uncle #letterContent {
+    color: #4e5c49;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* Little Prince's letter - warm sunny yellow */
+#letterPaper.son {
+    background-color: #fff8e7;
+    border: 1px solid #e8d5a7;
+}
+
+#letterPaper.son #letterTitle {
+    color: #b18a43;
+}
+
+#letterPaper.son #letterContent {
+    color: #716044;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* Dad's letter - muted terracotta */
+#letterPaper.dad {
+    background-color: #f8eee8;
+    border: 1px solid #dfc2b2;
+}
+
+#letterPaper.dad #letterTitle {
+    color: #a66f58;
+}
+
+#letterPaper.dad #letterContent {
+    color: #685047;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* Aunt's letter - dusty rose */
+#letterPaper.aunt {
+    background-color: #fbf0f0;
+    border: 1px solid #e5c6c8;
+}
+
+#letterPaper.aunt #letterTitle {
+    color: #ad747e;
+}
+
+#letterPaper.aunt #letterContent {
+    color: #70565c;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.small-envelope:nth-child(7) {
+    background-color: #f8f1df;
+}
+
+.small-envelope:nth-child(8) {
+    background-color: #f7e9e9;
+}
+
+/* Shared decoration styling */
+#letterPaper.uncle #letterDecoration,
+#letterPaper.son #letterDecoration,
+#letterPaper.dad #letterDecoration,
+#letterPaper.aunt #letterDecoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+/* Little Prince's photo */
+.prince-photo {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+    border: 5px solid white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Little Prince's voice player */
+#letterPaper.son audio {
+    display: block;
+    width: 100%;
+    margin: 20px auto;
+}
+
+
+/* Envelope opening */
+.envelope-flap {
+    transition: transform 0.8s ease;
+    transform-origin: top;
+    backface-visibility: hidden;
+}
+
+#envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* Hearts and sparkles */
+.envelope-effects {
+    position: absolute;
+    inset: -45px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 5;
+}
+
+#envelope.open .envelope-effects {
+    opacity: 1;
+}
+
+.envelope-effects span {
+    position: absolute;
+    opacity: 0;
+    font-size: 22px;
+    color: #c58b91;
+}
+
+#envelope.open .envelope-effects span {
+    animation: sparkle 1.5s ease-out forwards;
+}
+
+.envelope-effects span:nth-child(1) {
+    left: 5%;
+    top: 45%;
+    animation-delay: 0s;
+}
+
+.envelope-effects span:nth-child(2) {
+    left: 25%;
+    top: 5%;
+    animation-delay: 0.15s;
+}
+
+.envelope-effects span:nth-child(3) {
+    right: 5%;
+    top: 35%;
+    animation-delay: 0.3s;
+}
+
+.envelope-effects span:nth-child(4) {
+    right: 25%;
+    top: 0;
+    animation-delay: 0.45s;
+}
+
+.envelope-effects span:nth-child(5) {
+    left: 45%;
+    top: -10%;
+    animation-delay: 0.2s;
+}
+
+.envelope-effects span:nth-child(6) {
+    right: 5%;
+    bottom: 5%;
+    animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0) translateY(15px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) translateY(-10px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-25px);
+    }
+}
+
+/* Keep the envelope flap visible when opened */
+.envelope-flap {
+    backface-visibility: visible;
+}
+
+#envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 4;
+}
+
+/* Tomo-chan's letter - soft rose pink */
+#letterPaper.tomo {
+    background-color: #fff1f2;
+    border: 1px solid #e8c2c9;
+}
+
+#letterPaper.tomo #letterTitle {
+    color: #ad6878;
+}
+
+#letterPaper.tomo #letterContent {
+    color: #70515a;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+#letterPaper.tomo #letterDecoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+
+/* Compact Little Prince's letter */
+#letterPaper.son {
+    flex: 0 0 auto;
+    min-height: auto;
+    padding: 30px 25px;
+    margin-bottom: 20px;
+}
+
+/* Arrange photo, messages and audio neatly */
+#letterPaper.son #letterContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    line-height: 1.6;
+}
+
+#letterPaper.son #letterContent p {
+    margin: 0;
+    text-align: center;
+}
+
+/* Smaller photograph */
+#letterPaper.son .prince-photo {
+    width: 100%;
+    max-width: 240px;
+    max-height: 260px;
+    object-fit: cover;
+    margin: 0;
+}
+
+/* Compact audio player */
+#letterPaper.son audio {
+    width: 100%;
+    max-width: 350px;
+    margin: 0;
+}
+
+#envelopeScreen h1 {
+    margin-top: 100px;
+    margin-bottom: 10px;
+}
+
+#envelopeScreen > p:first-of-type {
+    margin-top: 50px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+#envelope {
+    margin-top: 20px;
+}
+
+#envelopeScreen h1,
+#envelopeScreen > p:first-of-type {
+    position: relative;
+    z-index: 10;
+}
+
+#envelope {
+    z-index: 1;
+}
+
+#envelopeScreen h1 {
+    transition: transform 0.8s ease;
+}
+
+#envelopeScreen.envelope-open h1 {
+    transform: translateY(-100px);
+}
+
+.family-photo {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 15px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }

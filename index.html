@@ -19,9 +19,9 @@
 
     <section id="passwordScreen">
 
-        <h1>お母さんへ</h1>
+        <h1>なっちゃんへ</h1>
 
-        <p>特別なプレゼントを用意したよ。</p>
+        <p>手紙が届いてるよ。</p>
         <p>秘密のパスワードを入力してね。</p>
 
         <input
@@ -40,52 +40,78 @@
     <!-- Envelope screen -->
     <section id="envelopeScreen" class="hidden">
 
-        <h1>大切なお母さんへ</h1>
+        <h1>大好き我らのなっちゃんへ</h1>
 
-        <p>あなたを大好きな家族からの贈り物です ❤️</p>
+        <p id="envelopeHint">クリックしてね↓</p>
 
         <div id="envelope">
             <div class="envelope-back"></div>
-            <div class="envelope-letter"></div>
             <div class="envelope-front"></div>
             <div class="envelope-flap"></div>
+
+            <div class="envelope-effects">
+                <span>♥</span>
+                <span>✦</span>
+                <span>♥</span>
+                <span>✧</span>
+                <span>♥</span>
+                <span>✦</span>
+            </div>
             <div class="envelope-heart">♥</div>
         </div>
 
-        <p>好きな封筒を選んでね ❤️</p>
+        <p id="familyMessage" class="hidden">
+            ✨家族からのお手紙です<br>
+            好きな封筒を選んでね✨
+        </p>
 
         <div id="lettersContainer" class="hidden">
+            <div class="small-envelope" data-letter="dad">
+                <div class="stamp">🌱</div>
+                <p>さとぺ</p>
+            </div>
+
+            <div class="small-envelope" data-letter="tomo">
+                <div class="stamp">🌹</div>
+                <p>ともちゃん</p>
+            </div>
+
+            <div class="small-envelope" data-letter="mai">
+                <div class="stamp">🌼</div>
+                <p>まいちゃん</p>
+            </div>
+
+            <div class="small-envelope" data-letter="bicchan">
+                <div class="stamp">🌺</div>
+                <p>びっちゃん</p>
+            </div>
+
+
 
             <div class="small-envelope" data-letter="me">
                 <div class="stamp">🌸</div>
-                <p>From You</p>
+                <p>かんちゃん</p>
             </div>
 
             <div class="small-envelope" data-letter="grandma">
                 <div class="stamp">🌿</div>
-                <p>From Grandma</p>
+                <p>せっちゃん</p>
             </div>
 
             <div class="small-envelope" data-letter="uncle">
                 <div class="stamp">🍃</div>
-                <p>From Uncle</p>
-            </div>
-
-            <div class="small-envelope" data-letter="son">
-                <div class="stamp">🌵</div>
-                <p>From Little One</p>
-            </div>
-
-            <div class="small-envelope" data-letter="dad">
-                <div class="stamp">🌱</div>
-                <p>From Dad</p>
+                <p>てっちゃん</p>
             </div>
 
             <div class="small-envelope" data-letter="aunt">
                 <div class="stamp">🌷</div>
-                <p>From Aunt</p>
+                <p>まきちゃん</p>
             </div>
 
+            <div class="small-envelope" data-letter="son">
+                <div class="stamp">🌵</div>
+                <p>翔ちゃん</p>
+            </div>
         </div>
 
 
@@ -106,7 +132,9 @@
 
 </main>
 
-
+    <audio id="backgroundMusic" loop>
+    <source src="audio/background-music.mp3" type="audio/mpeg">
+    </audio>
     <script src="script.js"></script>
 
 </body>
