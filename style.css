@@ -628,31 +628,26 @@ button:hover {
         padding: 10px;
     }
 
+    /* Fix letter content overflowing outside the paper */
+#letterPaper {
+    flex: 0 0 auto;
+    min-height: 85vh;
+    height: auto;
+    overflow: visible;
+}
+
+#letterContent {
+    width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+@media (max-width: 600px) {
     #letterPaper {
         width: 100%;
-        max-width: none;
         min-height: 85vh;
         height: auto;
-        flex: 0 0 auto;
-        padding: 30px 18px;
-        margin-bottom: 10px;
+        padding: 25px 18px;
     }
-
-    #letterTitle {
-        font-size: 23px;
-        margin-bottom: 25px;
-    }
-
-    #letterContent {
-        font-size: 17px;
-        line-height: 2;
-    }
-
-    /* Keep Little Prince's letter compact */
-
-    #letterPaper.son {
-        flex: 0 0 auto;
-        min-height: auto;
-        padding: 25px 16px;
-    }
+}
 }
