@@ -631,7 +631,7 @@ button:hover {
     /* Fix letter content overflowing outside the paper */
 #letterPaper {
     flex: 0 0 auto;
-    min-height: 85vh;
+    min-height: 120vh;
     height: auto;
     overflow: visible;
 }
@@ -645,7 +645,7 @@ button:hover {
 @media (max-width: 600px) {
     #letterPaper {
         width: 100%;
-        min-height: 85vh;
+        min-height: 120vh;
         height: auto;
         padding: 25px 18px;
     }
